@@ -15,17 +15,29 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const isTouch = matchMedia('(hover: none)').matches;
 
 /* ---------- media helpers ---------- */
+const small = matchMedia('(max-width: 900px)').matches;
+const videos = [];
+const tryPlay = v => { const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+// Low Power Mode and some browsers block autoplay until the first touch: retry then
+['touchstart', 'pointerdown', 'scroll', 'keydown'].forEach(ev => addEventListener(ev, () => videos.forEach(v => v._in && v.paused && tryPlay(v)), { passive: true }));
+document.addEventListener('visibilitychange', () => { if (!document.hidden) videos.forEach(v => v._in && tryPlay(v)); });
+
 function fillMedia(el, item) {
   if (!item) { el.classList.add('is-empty'); return; }
   if (item.type === 'video') {
+    // poster sits behind as a plain image, so iOS never shows its play glyph
+    if (item.poster) { const p = new Image(); p.className = 'vposter'; p.alt = ''; p.decoding = 'async'; p.src = item.poster; el.appendChild(p); }
     const v = document.createElement('video');
-    Object.assign(v, { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'metadata' });
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
-    if (item.poster) v.poster = item.poster;
-    v.src = item.src;
-    v.onerror = () => { v.remove(); el.classList.add('is-empty'); el.dataset.label = item.label || ''; };
+    v.muted = true; v.defaultMuted = true; v.loop = true; v.playsInline = true; v.autoplay = true;
+    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.setAttribute('autoplay', '');
+    v.disablePictureInPicture = true; v.setAttribute('disableremoteplayback', '');
+    v.preload = 'auto';
+    v.src = small && item.srcSmall ? item.srcSmall : item.src;
+    v.addEventListener('playing', () => el.classList.add('is-playing'));
+    v.onerror = () => { v.remove(); if (!item.poster) { el.classList.add('is-empty'); el.dataset.label = item.label || ''; } };
     el.appendChild(v);
-    new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }, { threshold: .05 }).observe(v);
+    videos.push(v);
+    new IntersectionObserver(([e]) => { v._in = e.isIntersecting; e.isIntersecting ? tryPlay(v) : v.pause(); }, { rootMargin: '200px 0px' }).observe(el);
   } else {
     const img = new Image();
     img.decoding = 'async'; img.loading = 'lazy'; img.alt = item.alt || '';
@@ -53,7 +65,7 @@ $('.work-grid').innerHTML = work.map(w => `
   </figure>`).join('');
 
 $$('[data-img]').forEach(el => fillMedia(el, { type: 'img', src: mediaUrl(el.dataset.img), alt: el.dataset.label, label: el.dataset.label }));
-$$('[data-video]').forEach(el => fillMedia(el, { type: 'video', src: mediaUrl(el.dataset.video), poster: el.dataset.poster ? mediaUrl(el.dataset.poster) : '', label: el.dataset.label }));
+$$('[data-video]').forEach(el => fillMedia(el, { type: 'video', src: mediaUrl(el.dataset.video), srcSmall: mediaUrl(el.dataset.video.replace('.mp4', '-m.mp4')), poster: el.dataset.poster ? mediaUrl(el.dataset.poster) : '', label: el.dataset.label }));
 $$('[data-media]').forEach(el => fillMedia(el, media[el.dataset.media]));
 $('.yr').textContent = new Date().getFullYear();
 
@@ -290,8 +302,8 @@ function sections() {
   // work tiles: clip reveal + parallax
   $$('.tile').forEach((t, i) => {
     gsap.fromTo(t, { clipPath: 'inset(18% 10% 18% 10% round 18px)', opacity: .3 }, { clipPath: 'inset(0% 0% 0% 0% round 18px)', opacity: 1, duration: 1.4, ease: 'expo.out', scrollTrigger: { trigger: t, start: 'top 88%' } });
-    const m = t.querySelector('img, video');
-    if (m) gsap.fromTo(m, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const m = t.querySelectorAll('img, video');
+    if (m.length) gsap.fromTo(m, { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: t, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
 
   // areas light up in sequence

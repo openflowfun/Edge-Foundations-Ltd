@@ -2,7 +2,7 @@
 const M = p => `./media/${p}`;
 
 export const media = {
-  film: { type: 'video', src: M('film.mp4'), poster: M('film-poster.jpg'), label: 'On site' },
+  film: { type: 'video', src: M('film.mp4'), srcSmall: M('film-m.mp4'), poster: M('film-poster.jpg'), label: 'On site' },
 };
 
 export const services = [

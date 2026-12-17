@@ -510,3 +510,25 @@ p { margin: 0; }
   .landing-inner { padding-bottom: calc(96px + var(--safe-bot)); }
   .landing-img { height: 72%; }
 }
+
+/* video: poster image behind, video fades in only once it is actually playing; never show native controls */
+.media .vposter, .media video { position: absolute; inset: 0; }
+.media video { opacity: 0; transition: opacity .8s var(--ease); }
+.media.is-playing video { opacity: 1; }
+video::-webkit-media-controls, video::-webkit-media-controls-panel, video::-webkit-media-controls-overlay-play-button,
+video::-webkit-media-controls-start-playback-button { display: none !important; -webkit-appearance: none; opacity: 0 !important; }
+
+/* phone-only refinements, round 2 */
+@media (max-width: 600px) {
+  /* logo stays crisp over the bright sky */
+  .nav::before { content: ''; position: absolute; inset: 0 0 -40px; z-index: -1; pointer-events: none;
+    background: linear-gradient(180deg, rgba(11,11,10,.72), rgba(11,11,10,.35) 60%, transparent); transition: opacity .4s; }
+  .nav.is-solid::before { opacity: 0; }
+  .brand-logo { --lg: #e6cc90; filter: drop-shadow(0 1px 6px rgba(0,0,0,.55)); }
+  /* tagline block sits higher, facts strip closer */
+  .landing-inner { padding-bottom: calc(150px + var(--safe-bot)); }
+  .landing-facts { bottom: calc(56px + var(--safe-bot)); }
+  /* smoother on phones: no live blur over the photo */
+  .landing .btn-ghost, .landing-facts { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(11,11,10,.55); }
+  .landing-sun { animation: none; opacity: .85; }
+}
