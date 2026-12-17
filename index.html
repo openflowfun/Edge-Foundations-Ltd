@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en-NZ">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Edge Foundations · Concrete foundations, Christchurch</title>
+  <meta name="claude:search" content="Website preview for a Christchurch concrete foundations company. A dark, cinematic one-page site with a 3D slab being poured as you scroll, animated headlines, foundation services, a land category explainer, the job process and a send-your-plans enquiry form. Similar to a luxury construction or architecture studio site." />
+  <meta name="description" content="Concrete foundations and slabs across Canterbury. Raft, waffle-pod and TC3 foundations, poured level and square. Send us your plans for a quote." />
+  <meta name="theme-color" content="#0b0b0a" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon-180.png" />
+  <meta property="og:title" content="Edge Foundations" />
+  <meta property="og:description" content="Concrete foundations, poured to the millimetre. Christchurch and Canterbury." />
+  <meta property="og:image" content="./og.jpg" />
+</head>
+<body>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark"><span>EDGE</span></div>
+    <div class="loader-bar"><i></i></div>
+    <div class="loader-num"><b>0</b>%</div>
+  </div>
+
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+
+  <header class="nav">
+    <a class="brand" href="#top" aria-label="Edge Foundations home">
+      <svg class="emark" viewBox="0 0 40 40" aria-hidden="true"><path d="M6 4 H34 V12 H14 V28 H34 V36 H6 Z" fill="currentColor"/><rect x="18" y="17" width="16" height="6" fill="var(--gold)"/></svg>
+      <span class="wm"><b>EDGE</b><small>Foundations Ltd</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#ground">Ground</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+    </nav>
+    <a class="btn btn-sm" href="#quote" data-magnetic><span>Send plans</span></a>
+    <button class="menu-btn" aria-label="Open menu" aria-expanded="false"><i></i><i></i></button>
+  </header>
+
+  <div class="menu" aria-hidden="true">
+    <nav>
+      <a href="#services"><span>Services</span></a>
+      <a href="#ground"><span>Your ground</span></a>
+      <a href="#process"><span>Process</span></a>
+      <a href="#work"><span>Our work</span></a>
+      <a href="#quote"><span>Send plans</span></a>
+    </nav>
+    <p class="menu-foot">Christchurch · Selwyn · Waimakariri</p>
+  </div>
+
+  <main id="top">
+    <!-- HERO: pinned 3D pour -->
+    <section class="hero" id="hero">
+      <canvas class="hero-gl" aria-hidden="true"></canvas>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-inner">
+        <p class="kicker reveal-up">Concrete foundations · Christchurch, NZ</p>
+        <h1 class="hero-title">
+          <span class="line">Poured</span>
+          <span class="line"><em>to the</em></span>
+          <span class="line">millimetre.</span>
+        </h1>
+        <p class="hero-sub reveal-up">Specialist residential foundation contractors across Canterbury, on TC1, TC2 and TC3 land. Fixed pricing and quality you can trust, from the ground up.</p>
+        <div class="hero-cta reveal-up">
+          <a class="btn" href="#quote" data-magnetic><span>Send us your plans</span></a>
+          <a class="btn btn-ghost" href="#process" data-magnetic><span>How we work</span></a>
+        </div>
+      </div>
+      <div class="hero-phase" aria-hidden="true">
+        <span class="ph is-on">Set out</span><span class="ph">Steel</span><span class="ph">Pour</span><span class="ph">Cured</span>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <section class="marquee" aria-label="What we pour">
+      <div class="marquee-track">
+        <span>Raft slabs</span><b>◆</b><span>Waffle pod</span><b>◆</b><span>TC3 foundations</span><b>◆</b><span>Garage &amp; shed slabs</span><b>◆</b><span>Footings</span><b>◆</b><span>Site prep</span><b>◆</b>
+      </div>
+    </section>
+
+    <!-- STATEMENT -->
+    <section class="statement" id="about">
+      <p class="statement-text" data-words>We build the part of the house nobody sees and everything stands on. Every slab is set out square, checked twice and poured level, because a builder can’t fix what starts out wrong.</p>
+      <div class="statement-meta">
+        <div><b>Builders</b><span>Group homes, renovations, extensions and multi-unit</span></div>
+        <div><b>Homeowners</b><span>Garages, sheds, granny flats and additions</span></div>
+        <div><b>Engineers</b><span>We build to your design and keep the paperwork tidy</span></div>
+      </div>
+    </section>
+
+    <!-- FILM: expanding video -->
+    <section class="film" id="film">
+      <div class="film-frame">
+        <div class="media" data-media="film"></div>
+        <div class="film-copy">
+          <p class="kicker">On site</p>
+          <h2 class="split">From boxing to bull float.</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES: pinned horizontal -->
+    <section class="services" id="services">
+      <div class="services-head">
+        <p class="kicker">Services</p>
+        <h2 class="split">What we pour</h2>
+        <p class="lede">Every foundation type a Canterbury site calls for, built to the engineer’s design and inspected before a drop of concrete goes in.</p>
+      </div>
+      <div class="services-rail">
+        <div class="services-track"></div>
+      </div>
+      <div class="services-progress" aria-hidden="true"><i></i></div>
+    </section>
+
+    <!-- GROUND: TC explainer -->
+    <section class="ground" id="ground">
+      <div class="ground-copy">
+        <p class="kicker">Know your ground</p>
+        <h2 class="split">Your land decides the foundation.</h2>
+        <p class="lede">After the earthquakes, flat land in Canterbury was sorted into three technical categories by how it may behave in future quakes. Look yours up, and we’ll tell you what it means for your slab.</p>
+        <div class="tc-tabs" role="tablist" aria-label="Land categories">
+          <button role="tab" aria-selected="true" data-tc="0">TC1</button>
+          <button role="tab" aria-selected="false" data-tc="1">TC2</button>
+          <button role="tab" aria-selected="false" data-tc="2">TC3</button>
+        </div>
+        <div class="tc-panel" aria-live="polite">
+          <h3 class="tc-title"></h3>
+          <p class="tc-body"></p>
+          <p class="tc-fit"></p>
+        </div>
+        <a class="link-arrow" href="https://www.building.govt.nz/building-code-compliance/canterbury-rebuild/repairing-and-rebuilding-houses-affected-by-the-canterbury-earthquakes/technical-categories" target="_blank" rel="noopener">What the categories mean (MBIE) <span>→</span></a>
+      </div>
+      <div class="ground-visual" aria-hidden="true">
+        <svg class="strata" viewBox="0 0 600 560" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="currentColor" opacity=".35"/></pattern>
+            <pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0 V8" stroke="currentColor" stroke-width="1.2" opacity=".35"/></pattern>
+            <linearGradient id="slab" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#d9d4ca"/><stop offset="1" stop-color="#a9a399"/></linearGradient>
+          </defs>
+          <g class="house"><path d="M150 150 L300 70 L450 150 V230 H150 Z" fill="none" stroke="currentColor" stroke-width="2"/><rect x="270" y="180" width="40" height="50" fill="none" stroke="currentColor" stroke-width="2"/></g>
+          <rect class="slab-shape" x="120" y="230" width="360" height="26" fill="url(#slab)"/>
+          <g class="slab-ribs"></g>
+          <rect class="layer l1" x="0" y="262" width="600" height="80" fill="url(#dots)"/>
+          <rect class="layer l2" x="0" y="342" width="600" height="100" fill="url(#hatch)"/>
+          <rect class="layer l3" x="0" y="442" width="600" height="118" class="l3"/>
+          <g class="water"></g>
+          <g class="piles"></g>
+          <line x1="0" y1="262" x2="600" y2="262" stroke="currentColor" stroke-width="1" opacity=".5"/>
+          <text x="16" y="300" class="lbl">Topsoil &amp; fill</text>
+          <text x="16" y="395" class="lbl">Silts &amp; sands</text>
+          <text x="16" y="500" class="lbl lbl-l3">Gravels</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section class="process" id="process">
+      <div class="process-head">
+        <p class="kicker">The pour gate</p>
+        <h2 class="split">Nothing gets poured until it’s right.</h2>
+        <p class="lede">Six steps on every job. The truck isn’t booked until the inspection is passed, the engineer has signed off and the crew is confirmed.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step-dot"></span><div><h3>Plans in</h3><p>Send the consented plans and engineer’s design. We price it line by line, no guesswork.</p></div></li>
+        <li class="step"><span class="step-dot"></span><div><h3>Set out &amp; dig</h3><p>Boundary pegs checked, profiles up, ground prepared and compacted to spec.</p></div></li>
+        <li class="step"><span class="step-dot"></span><div><h3>Boxing &amp; steel</h3><p>Formwork true to the plan, pods laid, mesh and bars tied with the right cover.</p></div></li>
+        <li class="step"><span class="step-dot"></span><div><h3>Inspection</h3><p>Council pre-pour inspection booked and passed, engineer’s check and producer statement in hand.</p></div></li>
+        <li class="step"><span class="step-dot"></span><div><h3>Pour &amp; finish</h3><p>Concrete, pump and crew lined up for the day. Screeded, floated and cut on time.</p></div></li>
+        <li class="step"><span class="step-dot"></span><div><h3>Handover</h3><p>Photos, dockets and records sent to the builder in one tidy pack, ready for framing.</p></div></li>
+      </ol>
+    </section>
+
+    <!-- WORK -->
+    <section class="work" id="work">
+      <div class="work-head">
+        <p class="kicker">Our work</p>
+        <h2 class="split">Recent pours</h2>
+      </div>
+      <div class="work-grid"></div>
+    </section>
+
+    <!-- AREAS -->
+    <section class="areas">
+      <p class="kicker">Where we work</p>
+      <div class="areas-list">
+        <span>Christchurch</span><span>Rolleston</span><span>Lincoln</span><span>Rangiora</span><span>Kaiapoi</span><span>Prebbleton</span><span>West Melton</span><span>Halswell</span>
+      </div>
+    </section>
+
+    <!-- QUOTE -->
+    <section class="quote" id="quote">
+      <div class="quote-copy">
+        <p class="kicker">Get a fixed price</p>
+        <h2 class="split">Send us your plans.</h2>
+        <p class="lede">Attach your plans and engineer’s design, tell us about the site and we’ll come back with a fixed, itemised price. Rather talk? Call Josh.</p>
+        <p class="direct"><a href="tel:+64212481593">021 248 1593</a><span>Josh Hamilton, director</span></p>
+        <ul class="quote-points">
+          <li>Itemised quote by foundation type</li>
+          <li>Pre-pour inspection booked for you</li>
+          <li>Records sent to your builder at handover</li>
+        </ul>
+      </div>
+      <form class="quote-form" novalidate>
+        <div class="f-row">
+          <label class="field"><span>Name</span><input id="q-name" name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Phone</span><input id="q-phone" name="phone" type="tel" autocomplete="tel" required /></label>
+        </div>
+        <label class="field"><span>Email</span><input id="q-email" name="email" type="email" autocomplete="email" required /></label>
+        <label class="field"><span>Site address or suburb</span><input id="q-site" name="site" autocomplete="street-address" /></label>
+        <fieldset class="chips">
+          <legend>What are you building?</legend>
+          <label><input type="radio" name="type" value="New home" checked /><span>New home</span></label>
+          <label><input type="radio" name="type" value="Extension" /><span>Extension</span></label>
+          <label><input type="radio" name="type" value="Garage or shed" /><span>Garage or shed</span></label>
+          <label><input type="radio" name="type" value="Multi-unit" /><span>Multi-unit</span></label>
+          <label><input type="radio" name="type" value="Not sure" /><span>Not sure</span></label>
+        </fieldset>
+        <label class="field"><span>Anything we should know?</span><textarea id="q-msg" name="message" rows="3"></textarea></label>
+        <label class="drop">
+          <input id="q-files" type="file" name="plans" multiple accept=".pdf,.jpg,.jpeg,.png,.dwg" />
+          <span class="drop-ui"><b>Attach plans</b><small>PDF, JPG or PNG, up to 10 MB each</small></span>
+          <span class="drop-list"></span>
+        </label>
+        <button class="btn btn-wide" type="submit" data-magnetic><span>Send for a quote</span></button>
+        <p class="form-note" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot-top">
+      <div>
+        <p class="foot-h">Edge Foundations Limited</p>
+        <p>Concrete foundations and slabs<br />Christchurch, Canterbury</p>
+      </div>
+      <div>
+        <p class="foot-h">Get in touch</p>
+        <p><a href="tel:+64212481593">021 248 1593</a><br /><a href="mailto:josh@edgefoundations.co.nz">josh@edgefoundations.co.nz</a><br /><a href="https://www.facebook.com/profile.php?id=61592592007333" target="_blank" rel="noopener">Facebook</a></p>
+      </div>
+      <div>
+        <p class="foot-h">Fixed pricing</p>
+        <p>Itemised quotes for TC1, TC2<br />and TC3 foundations</p>
+      </div>
+    </div>
+    <div class="foot-word" aria-hidden="true"><span>EDGE</span></div>
+    <div class="foot-base"><span>© <span class="yr"></span> Edge Foundations Ltd · NZBN 9429053705556</span><span>Site by openflow</span></div>
+  </footer>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
