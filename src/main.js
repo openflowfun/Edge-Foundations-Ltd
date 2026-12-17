@@ -39,7 +39,6 @@ function fillMedia(el, item) {
 $('.services-track').innerHTML = services.map((s, i) => `
   <article class="svc" data-tilt>
     <div class="media" data-img="${esc(s.img)}" data-label="${esc(s.title)}"></div>
-    <span class="svc-ix" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
     <div class="svc-body">
       <span class="svc-tag">${esc(s.tag)}</span>
       <h3>${esc(s.title)}</h3>
@@ -243,8 +242,7 @@ function sections() {
   gsap.fromTo('.film .media video, .film .media img', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: film, start: 'top top', end: 'bottom bottom', scrub: true } });
 
   // services horizontal pin (desktop)
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', () => {
+  {
     const tr = $('.services-track');
     const dist = () => tr.scrollWidth - innerWidth;
     const tween = gsap.to(tr, {
@@ -253,7 +251,7 @@ function sections() {
     });
     gsap.to('.services-progress i', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '.services', start: 'top top', end: () => '+=' + dist(), scrub: true } });
     $$('.svc .media img').forEach(img => gsap.fromTo(img, { xPercent: -6 }, { xPercent: 6, ease: 'none', scrollTrigger: { trigger: img.closest('.svc'), containerAnimation: tween, start: 'left right', end: 'right left', scrub: true } }));
-  });
+  }
   gsap.from('.svc', { y: 80, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.services-rail', start: 'top 85%' } });
 
   // process line + steps
