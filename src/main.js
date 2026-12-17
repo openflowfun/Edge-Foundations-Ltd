@@ -180,7 +180,7 @@ function intro() {
 
 function loader() {
   document.body.classList.add('is-loading');
-  const num = $('.loader-num b'), bar = $('.loader-bar i'), mark = $('.loader-mark span');
+  const num = $('.loader-num b'), bar = $('.loader-bar i'), mark = $('.loader-mark');
   const state = { v: 0 };
   const imgs = $$('img').slice(0, 6);
   let loaded = 0;
@@ -274,8 +274,8 @@ function sections() {
   ScrollTrigger.create({ trigger: '.areas', start: 'top 75%', end: 'bottom 40%', scrub: true, onUpdate: s => { const n = Math.round(s.progress * areas.length); areas.forEach((a, i) => a.classList.toggle('is-lit', i < n)); } });
 
   // footer wordmark fill
-  gsap.to('.foot-word span', { '--fw': '100%', ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top 80%', end: 'bottom bottom', scrub: true } });
-  gsap.from('.foot-word span', { yPercent: 30, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+  gsap.to('.foot-word', { '--fw': '100%', ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top 80%', end: 'bottom bottom', scrub: true } });
+  gsap.from('.foot-word', { yPercent: 20, ease: 'none', scrollTrigger: { trigger: '.foot', start: 'top bottom', end: 'bottom bottom', scrub: true } });
 }
 
 /* ---------- land category tabs ---------- */
