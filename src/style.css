@@ -532,3 +532,20 @@ video::-webkit-media-controls-start-playback-button { display: none !important; 
   .landing .btn-ghost, .landing-facts { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(11,11,10,.55); }
   .landing-sun { animation: none; opacity: .85; }
 }
+
+/* iPad / tablet menu: same design as phone, scaled up */
+@media (min-width: 601px) and (max-width: 900px) {
+  .menu { align-content: stretch; grid-template-rows: 1fr auto auto auto; justify-items: center; padding: 120px 56px calc(40px + var(--safe-bot));
+    background: radial-gradient(120% 60% at 100% 0%, rgba(179,147,82,.16), transparent 60%), var(--ink); }
+  .menu > * { width: min(100%, 620px); }
+  .menu nav { align-self: center; gap: 0; }
+  .menu nav a { font-size: 52px; line-height: 1; padding: 22px 0; border-bottom: 1px solid rgba(239,236,230,.09); display: flex; justify-content: space-between; align-items: center; }
+  .menu nav a::after { content: '→'; font: 400 26px/1 var(--body); color: var(--gold-hi); opacity: 0; transform: translateX(-10px); transition: opacity .6s var(--ease) .25s, transform .6s var(--ease) .25s; }
+  .menu-open .menu nav a::after { opacity: 1; transform: none; }
+  .menu-foot { display: none; }
+  .menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 36px; }
+  .menu-actions .btn { --h: 58px; padding: 0 16px; font-size: 16px; justify-content: center; white-space: nowrap; }
+  .menu-brand { display: grid; justify-items: center; gap: 14px; margin-top: 44px; padding-top: 30px; border-top: 1px solid rgba(239,236,230,.09); }
+  .menu-logo { width: 220px; height: auto; aspect-ratio: 1200 / 282; --lk: var(--bone); --lg: var(--gold-logo); }
+  .menu-brand span { font: 600 12px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--stone); }
+}
