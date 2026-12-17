@@ -60,8 +60,8 @@ $('.yr').textContent = new Date().getFullYear();
 
 /* ---------- split text helpers ---------- */
 function splitWords(el) {
-  const words = el.textContent.trim().split(/\s+/);
-  el.innerHTML = words.map(w => `<span class="w"><i>${esc(w)}</i></span>`).join(' ');
+  const lines = el.innerHTML.split(/<br\s*\/?>/i).map(h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent.trim(); });
+  el.innerHTML = lines.map(l => l.split(/\s+/).map(w => `<span class="w"><i>${esc(w)}</i></span>`).join(' ')).join('<br>');
   return $$('.w > i', el);
 }
 $$('.split').forEach(splitWords);
