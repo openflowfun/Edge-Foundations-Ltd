@@ -72,7 +72,7 @@ $$('.hero-title .line').forEach(l => { l.innerHTML = `<span>${l.innerHTML}</span
 /* ---------- smooth scroll ---------- */
 let lenis = null;
 if (!reduce) {
-  lenis = new Lenis({ lerp: .085, smoothWheel: true, wheelMultiplier: .95 });
+  lenis = new Lenis({ lerp: .1, smoothWheel: true, wheelMultiplier: 1 });
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
@@ -168,33 +168,35 @@ async function bootHero() {
 /* ---------- loader + intro ---------- */
 function intro() {
   const tl = gsap.timeline();
-  tl.to('.loader', { yPercent: -100, duration: 1.1, ease: 'expo.inOut' })
+  tl.to('.loader', { yPercent: -100, duration: .9, ease: 'expo.inOut' })
     .set('.loader', { display: 'none' })
     .from('.hero-title .line > span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .09 }, '-=.45')
     .from('.reveal-up', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=1')
     .from('.nav > *', { y: -30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06 }, '-=1.1')
     .from('.hero-phase, .scroll-cue', { opacity: 0, duration: 1 }, '-=.6');
-  if (hero) { const o = { v: 0 }; tl.to(o, { v: 1, duration: 2.4, ease: 'power2.inOut', onUpdate: () => hero.setIntro(o.v) }, .5); }
+  const setOut = () => { const o = { v: 0 }; gsap.to(o, { v: 1, duration: 2.4, delay: .5, ease: 'power2.inOut', onUpdate: () => hero?.setIntro(o.v) }); };
+  hero ? setOut() : heroReady.then(() => hero && setOut());
   document.body.classList.remove('is-loading');
 }
 
 function loader() {
   document.body.classList.add('is-loading');
   const num = $('.loader-num b'), bar = $('.loader-bar i'), mark = $('.loader-mark');
-  const state = { v: 0 };
-  const imgs = $$('img').slice(0, 6);
-  let loaded = 0;
-  const target = () => Math.min(100, 35 + (loaded / Math.max(1, imgs.length)) * 65);
-  imgs.forEach(i => (i.complete ? loaded++ : i.addEventListener('load', () => loaded++, { once: true }), i.addEventListener('error', () => loaded++, { once: true })));
-  const tick = () => {
-    state.v += (target() - state.v) * .08 + .25;
-    const v = Math.min(100, state.v);
+  const ready = Promise.race([
+    Promise.all([document.fonts?.ready, heroReady]).catch(() => {}),
+    new Promise(r => setTimeout(r, 1400))
+  ]);
+  const t0 = performance.now(), MIN = 750;
+  let done = false;
+  ready.then(() => { done = true; });
+  const tick = now => {
+    const t = Math.min(1, (now - t0) / MIN);
+    const v = done ? Math.min(100, 100 * t) : Math.min(92, 100 * t);
     num.textContent = Math.round(v);
     bar.style.width = v + '%';
     mark.style.setProperty('--fill', v + '%');
-    if (v < 100) requestAnimationFrame(tick); else setTimeout(intro, 200);
+    if (v < 100) requestAnimationFrame(tick); else setTimeout(intro, 120);
   };
-  setTimeout(() => { loaded = imgs.length; }, 3500);
   requestAnimationFrame(tick);
 }
 
@@ -345,11 +347,12 @@ function form() {
 }
 
 /* ---------- boot ---------- */
-bootHero().finally(() => {
+let heroReady;
+heroReady = bootHero();
+if (reduce) $('.loader').style.display = 'none'; else loader();
+heroReady.finally(() => {
   sections();
   groundTabs();
   form();
-  if (reduce) { $('.loader').style.display = 'none'; return; }
-  loader();
   addEventListener('load', () => ScrollTrigger.refresh());
 });
