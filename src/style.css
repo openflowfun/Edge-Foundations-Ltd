@@ -420,3 +420,54 @@ p { margin: 0; }
 .process-head { max-width: none; }
 .process-head h2 { font-size: clamp(22px, 5.6vw, 86px); white-space: nowrap; }
 @media (max-width: 600px) { .hero-title { font-size: 13.5vw; } }
+
+/* ---------- landing: site photo ---------- */
+.landing { position: relative; height: 100svh; min-height: 640px; display: grid; place-items: center; text-align: center; overflow: hidden; background: var(--ink); }
+.landing-frame { position: absolute; inset: 0; overflow: hidden; will-change: clip-path; }
+.landing-img { position: absolute; inset: -4% -3%; display: block; will-change: transform; }
+.landing-img img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; transform-origin: 60% 60%; }
+.landing-sun { position: absolute; left: 16.5%; top: 9%; width: 70vmax; height: 70vmax; translate: -50% -50%; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255,214,140,.55), rgba(255,190,100,.18) 40%, transparent 72%); animation: sun 7s ease-in-out infinite alternate; }
+@keyframes sun { from { opacity: .55; scale: .94; } to { opacity: 1; scale: 1.06; } }
+.landing-shade { position: absolute; inset: 0; pointer-events: none; background:
+  radial-gradient(60% 52% at 50% 50%, rgba(11,11,10,.62), rgba(11,11,10,.28) 70%, transparent 100%),
+  linear-gradient(180deg, rgba(11,11,10,.7) 0%, rgba(11,11,10,.15) 24%, rgba(11,11,10,.2) 60%, rgba(11,11,10,.92) 100%); }
+.landing-inner { position: relative; z-index: 2; padding: 110px var(--pad) 170px; display: grid; justify-items: center; will-change: transform, opacity; }
+.landing .hero-title { text-shadow: 0 2px 30px rgba(0,0,0,.45), 0 1px 2px rgba(0,0,0,.35); }
+.landing .hero-title .line-gold { color: #e2c78a; }
+.landing .kicker { color: #e2c78a; text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.landing .hero-sub { color: rgba(239,236,230,.92); text-shadow: 0 1px 14px rgba(0,0,0,.7); }
+.landing .btn-ghost { background: rgba(11,11,10,.35); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.landing-facts { position: absolute; z-index: 2; left: 50%; bottom: calc(30px + var(--safe-bot)); translate: -50% 0; display: flex; list-style: none; margin: 0; padding: 0;
+  border: 1px solid rgba(239,236,230,.16); border-radius: 18px; background: rgba(11,11,10,.42); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); overflow: hidden; }
+.landing-facts li { display: grid; gap: 4px; padding: 14px 28px; text-align: center; }
+.landing-facts li + li { border-left: 1px solid rgba(239,236,230,.12); }
+.landing-facts b { font: 700 13px/1.1 var(--body); letter-spacing: .12em; text-transform: uppercase; color: #e2c78a; white-space: nowrap; }
+.landing-facts span { font-size: 13px; color: rgba(239,236,230,.72); white-space: nowrap; }
+.landing .scroll-cue { color: rgba(239,236,230,.75); }
+
+/* ---------- build: the 3D pour, now its own chapter ---------- */
+.build { place-items: start center; }
+.build-inner { position: relative; z-index: 2; padding: clamp(96px, 13vh, 140px) var(--pad) 0; display: grid; justify-items: center; text-align: center; }
+.build-title { font: 900 clamp(34px, 5.4vw, 88px)/.92 var(--display); font-stretch: 125%; letter-spacing: -.03em; text-transform: uppercase; }
+.build-title span { color: var(--gold-hi); }
+.build-sub { margin-top: 18px; color: rgba(239,236,230,.72); max-width: 40ch; }
+.build .hero-phase { display: flex; }
+
+@media (max-width: 900px) {
+  .landing-img img { object-position: 64% 55%; }
+  .landing-sun { left: 0%; top: 6%; }
+  .landing-inner { padding: 100px var(--pad) 150px; }
+  .landing-facts li { padding: 12px 14px; }
+  .landing-facts b { font-size: 11px; letter-spacing: .08em; }
+  .landing-facts span { display: none; }
+  .landing .scroll-cue { display: none; }
+}
+@media (max-width: 600px) { .build-title { font-size: 9.4vw; } }
+.landing-facts { width: max-content; max-width: calc(100vw - 2 * var(--pad)); }
+.build .hero-phase .ph { white-space: nowrap; }
+@media (max-width: 600px) {
+  .build-title { font-size: 9vw; }
+  .build-title span { display: inline-block; font-size: .74em; white-space: nowrap; }
+  .build .hero-phase { gap: 12px; font-size: 11px; letter-spacing: .12em; }
+}

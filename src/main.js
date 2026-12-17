@@ -146,19 +146,21 @@ async function bootHero() {
   hero = createHero(canvas);
   if (reduce) { hero.setIntro(1); hero.setProgress(1); return; }
   const phases = $$('.hero-phase .ph');
-  const inner = $('.hero-inner'), cue = $('.scroll-cue');
+  const inner = $('.build-inner');
+  let started = false;
+  const setOut = () => { if (started) return; started = true; const o = { v: 0 }; gsap.to(o, { v: 1, duration: 2.2, ease: 'power2.inOut', onUpdate: () => hero.setIntro(o.v) }); };
+  ScrollTrigger.create({ trigger: '.build', start: 'top 70%', once: true, onEnter: setOut });
   ScrollTrigger.create({
-    trigger: '.hero', start: 'top top', end: '+=240%', pin: true, scrub: true,
+    trigger: '.build', start: 'top top', end: '+=240%', pin: true, scrub: true,
     onUpdate: self => {
       const p = self.progress;
+      if (p > 0) setOut();
       hero.setProgress(p);
       const ix = p < .26 ? 0 : p < .5 ? 1 : p < .8 ? 2 : 3;
       phases.forEach((el, i) => el.classList.toggle('is-on', i === ix));
-      const f = gsap.utils.clamp(0, 1, p / .22);
+      const f = gsap.utils.clamp(0, 1, (p - .04) / .2);
       inner.style.opacity = 1 - f;
-      inner.style.transform = `translateY(${-80 * f}px)`;
-      inner.style.pointerEvents = f > .5 ? 'none' : '';
-      cue.style.opacity = 1 - gsap.utils.clamp(0, 1, p / .05);
+      inner.style.transform = `translateY(${-60 * f}px)`;
     }
   });
   new IntersectionObserver(([e]) => hero.setRunning(e.isIntersecting)).observe(canvas);
@@ -172,17 +174,41 @@ function intro() {
     .from('.hero-title .line > span', { yPercent: 110, duration: 1.3, ease: 'expo.out', stagger: .09 }, '-=.45')
     .from('.reveal-up', { y: 30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .08 }, '-=1')
     .from('.nav > *', { y: -30, opacity: 0, duration: 1, ease: 'expo.out', stagger: .06 }, '-=1.1')
-    .from('.hero-phase, .scroll-cue', { opacity: 0, duration: 1 }, '-=.6');
-  const setOut = () => { const o = { v: 0 }; gsap.to(o, { v: 1, duration: 2.4, delay: .5, ease: 'power2.inOut', onUpdate: () => hero?.setIntro(o.v) }); };
-  hero ? setOut() : heroReady.then(() => hero && setOut());
+    .from('.scroll-cue', { opacity: 0, duration: 1 }, '-=.6')
+    .fromTo('.landing-img img', { scale: 1.16, filter: 'brightness(.35) saturate(.7)' }, { scale: 1, filter: 'brightness(1) saturate(1)', duration: 2.6, ease: 'expo.out', clearProps: 'filter' }, 0.2)
+    .from('.landing-sun', { opacity: 0, duration: 2.4, ease: 'power2.out' }, .8);
   document.body.classList.remove('is-loading');
+}
+
+const landingImgEl = $('.landing-img img');
+const landingImg = landingImgEl.decode ? landingImgEl.decode().catch(() => {}) : Promise.resolve();
+
+function landing() {
+  if (reduce) return;
+  const frame = $('.landing-frame'), img = $('.landing-img'), inner = $('.landing-inner'), facts = $('.landing-facts'), cue = $('.landing .scroll-cue');
+  const st = { trigger: '.landing', start: 'top top', end: 'bottom top', scrub: true };
+  gsap.timeline({ scrollTrigger: st })
+    .fromTo(frame, { clipPath: 'inset(0% 0% 0% 0% round 0px)' }, { clipPath: 'inset(7% 5% 10% 5% round 36px)', ease: 'none' }, 0)
+    .to(img, { yPercent: 14, scale: 1.12, ease: 'none' }, 0)
+    .to(inner, { yPercent: -28, opacity: 0, ease: 'power1.in' }, 0)
+    .to([facts, cue], { opacity: 0, y: -30, ease: 'none', duration: .4 }, 0);
+  // gentle pointer parallax on desktop
+  if (matchMedia('(pointer:fine)').matches) {
+    const qx = gsap.quickTo(img, 'x', { duration: 1.4, ease: 'power3.out' }), qy = gsap.quickTo(img, 'y', { duration: 1.4, ease: 'power3.out' });
+    const sx = gsap.quickTo('.landing-sun', 'x', { duration: 1.8, ease: 'power3.out' }), sy = gsap.quickTo('.landing-sun', 'y', { duration: 1.8, ease: 'power3.out' });
+    addEventListener('pointermove', e => {
+      if (scrollY > innerHeight) return;
+      const dx = e.clientX / innerWidth - .5, dy = e.clientY / innerHeight - .5;
+      qx(dx * -22); qy(dy * -14); sx(dx * 40); sy(dy * 26);
+    }, { passive: true });
+  }
 }
 
 function loader() {
   document.body.classList.add('is-loading');
   const num = $('.loader-num b'), bar = $('.loader-bar i'), mark = $('.loader-mark');
   const ready = Promise.race([
-    Promise.all([document.fonts?.ready, heroReady]).catch(() => {}),
+    Promise.all([document.fonts?.ready, landingImg]).catch(() => {}),
     new Promise(r => setTimeout(r, 1400))
   ]);
   const t0 = performance.now(), MIN = 750;
@@ -347,6 +373,7 @@ function form() {
 /* ---------- boot ---------- */
 let heroReady;
 heroReady = bootHero();
+landing();
 if (reduce) $('.loader').style.display = 'none'; else loader();
 heroReady.finally(() => {
   sections();
