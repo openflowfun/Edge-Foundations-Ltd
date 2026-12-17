@@ -8,6 +8,13 @@ import { services, tc, work, media, mediaUrl } from './content.js';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Always open at the landing page, on refresh and for new visitors (ignore saved scroll and #hash)
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+window.scrollTo(0, 0);
+addEventListener('pageshow', e => { if (e.persisted) window.scrollTo(0, 0); });
+addEventListener('beforeunload', () => window.scrollTo(0, 0));
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
