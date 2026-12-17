@@ -95,14 +95,20 @@ if (!reduce) {
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+function closeMenu() {
+  document.body.classList.remove('menu-open');
+  $('.menu-btn').setAttribute('aria-expanded', 'false');
+  $('.menu').setAttribute('aria-hidden', 'true');
+  lenis?.start();
+}
 const scrollTo = target => lenis ? lenis.scrollTo(target, { offset: -70, duration: 1.4 }) : $(target)?.scrollIntoView({ behavior: 'smooth' });
 $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   const id = a.getAttribute('href');
   if (id.length < 2 || !$(id)) return;
   e.preventDefault();
-  document.body.classList.remove('menu-open');
-  $('.menu-btn').setAttribute('aria-expanded', 'false');
-  scrollTo(id === '#top' ? 0 : id);
+  closeMenu();
+  // wait a frame after closing so the page can scroll again
+  requestAnimationFrame(() => scrollTo(id === '#top' ? 0 : id));
 }));
 
 /* ---------- nav ---------- */

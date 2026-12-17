@@ -549,3 +549,4 @@ video::-webkit-media-controls-start-playback-button { display: none !important; 
   .menu-logo { width: 220px; height: auto; aspect-ratio: 1200 / 282; --lk: var(--bone); --lg: var(--gold-logo); }
   .menu-brand span { font: 600 12px/1 var(--body); letter-spacing: .3em; text-transform: uppercase; color: var(--stone); }
 }
+@media (max-width: 900px) { .nav.is-hidden { transform: none; } }
