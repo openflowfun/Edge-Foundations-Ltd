@@ -238,7 +238,7 @@ function sections() {
       film.style.setProperty('--fo', gsap.utils.clamp(0, 1, (s.progress - .45) / .3));
     }
   });
-  gsap.fromTo('.film .media video, .film .media img', { scale: 1.25 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: film, start: 'top top', end: 'bottom bottom', scrub: true } });
+  gsap.fromTo('.film .media video, .film .media img', { scale: 1.08 }, { scale: 1, ease: 'none', scrollTrigger: { trigger: film, start: 'top top', end: 'bottom bottom', scrub: true } });
 
   // services horizontal pin (desktop)
   const mm = gsap.matchMedia();
