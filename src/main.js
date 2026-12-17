@@ -206,7 +206,7 @@ function landing() {
 
 function loader() {
   document.body.classList.add('is-loading');
-  const num = $('.loader-num b'), bar = $('.loader-bar i'), mark = $('.loader-mark');
+  const bar = $('.loader-bar i'), mark = $('.loader-mark');
   const ready = Promise.race([
     Promise.all([document.fonts?.ready, landingImg]).catch(() => {}),
     new Promise(r => setTimeout(r, 1400))
@@ -217,7 +217,6 @@ function loader() {
   const tick = now => {
     const t = Math.min(1, (now - t0) / MIN);
     const v = done ? Math.min(100, 100 * t) : Math.min(92, 100 * t);
-    num.textContent = Math.round(v);
     bar.style.width = v + '%';
     mark.style.setProperty('--fill', v + '%');
     if (v < 100) requestAnimationFrame(tick); else setTimeout(intro, 120);
